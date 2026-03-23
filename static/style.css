@@ -1,0 +1,349 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f0f4f8;
+    color: #1a2332;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #0f4c75 0%, #1b6ca8 50%, #3282b8 100%);
+    color: white;
+    padding: 50px 20px 40px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.85;
+    font-weight: 300;
+}
+
+header .dates {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 24px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-top: -24px;
+    position: relative;
+    z-index: 10;
+}
+
+.tab-btn {
+    padding: 14px 40px;
+    border: none;
+    background: white;
+    color: #64748b;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-btn:first-child {
+    border-radius: 12px 0 0 12px;
+}
+
+.tab-btn:last-child {
+    border-radius: 0 12px 12px 0;
+}
+
+.tab-btn.active {
+    color: #0f4c75;
+    border-bottom: 3px solid #0f4c75;
+    background: white;
+}
+
+.tab-btn:hover:not(.active) {
+    color: #334155;
+    background: #f8fafc;
+}
+
+/* Grid */
+.tab-content {
+    display: none;
+    padding: 40px 0 60px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+}
+
+/* Cards */
+.card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.card-header {
+    padding: 24px 24px 16px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.card-header h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #0f4c75;
+    margin-bottom: 2px;
+}
+
+.card-header .location {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card-header .description {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.card-body {
+    padding: 16px 24px 20px;
+}
+
+/* Price rows */
+.price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.price-row:last-of-type {
+    border-bottom: none;
+}
+
+.price-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.price-label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.price-value {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1a2332;
+}
+
+.price-note {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-booking {
+    background: #003b95;
+    color: white;
+}
+
+.btn-booking:hover {
+    background: #00296b;
+}
+
+.btn-skyscanner {
+    background: #0770e3;
+    color: white;
+}
+
+.btn-skyscanner:hover {
+    background: #055cbf;
+}
+
+/* Passeios */
+.passeios-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 24px;
+    border: none;
+    background: #f8fafc;
+    color: #475569;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.passeios-toggle:hover {
+    background: #f1f5f9;
+}
+
+.passeios-toggle .arrow {
+    transition: transform 0.3s ease;
+    font-size: 0.75rem;
+}
+
+.passeios-toggle.open .arrow {
+    transform: rotate(180deg);
+}
+
+.passeios-list {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    background: #f8fafc;
+}
+
+.passeios-list.open {
+    max-height: 300px;
+}
+
+.passeios-list ul {
+    padding: 0 24px 16px;
+    list-style: none;
+}
+
+.passeios-list ul li {
+    padding: 6px 0;
+    font-size: 0.85rem;
+    color: #475569;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.passeios-list ul li::before {
+    content: "→";
+    color: #3282b8;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: #94a3b8;
+    font-size: 0.8rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    header p {
+        font-size: 0.95rem;
+    }
+
+    .tab-btn {
+        padding: 12px 24px;
+        font-size: 0.9rem;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .price-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 30px 16px 30px;
+    }
+
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    .tabs {
+        margin-top: -20px;
+    }
+
+    .tab-btn {
+        padding: 10px 20px;
+        font-size: 0.85rem;
+    }
+
+    .card-header, .card-body {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}

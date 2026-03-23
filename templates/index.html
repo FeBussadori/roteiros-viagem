@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roteiros de Viagem | Jul - Ago 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Roteiros de Viagem</h1>
+            <p>Ideias de destinos com hospedagem, voos e passeios</p>
+            <span class="dates">23 de Julho — 8 de Agosto 2026</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('nacional')">Brasil</button>
+            <button class="tab-btn" onclick="switchTab('internacional')">Internacional</button>
+        </div>
+
+        <!-- Nacional -->
+        <div id="tab-nacional" class="tab-content active">
+            <div class="grid">
+                {% for d in nacionais %}
+                <div class="card">
+                    <div class="card-header">
+                        <h3>{{ d.nome }}</h3>
+                        <span class="location">{{ d.estado }}</span>
+                        <p class="description">{{ d.descricao }}</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="price-row">
+                            <div class="price-info">
+                                <span class="price-label">Hospedagem</span>
+                                <span class="price-value">{{ d.hospedagem_valor }} <span class="price-note">/ 16 noites</span></span>
+                            </div>
+                            <a href="{{ d.booking_url }}" target="_blank" rel="noopener" class="btn btn-booking">Ver no Booking</a>
+                        </div>
+                        <div class="price-row">
+                            <div class="price-info">
+                                <span class="price-label">Voo ida e volta</span>
+                                <span class="price-value">{{ d.voo_valor }}</span>
+                            </div>
+                            <a href="{{ d.skyscanner_url }}" target="_blank" rel="noopener" class="btn btn-skyscanner">Ver no Skyscanner</a>
+                        </div>
+                    </div>
+                    <button class="passeios-toggle" onclick="togglePasseios(this)">
+                        <span>Passeios sugeridos ({{ d.passeios|length }})</span>
+                        <span class="arrow">▼</span>
+                    </button>
+                    <div class="passeios-list">
+                        <ul>
+                            {% for passeio in d.passeios %}
+                            <li>{{ passeio }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Internacional -->
+        <div id="tab-internacional" class="tab-content">
+            <div class="grid">
+                {% for d in internacionais %}
+                <div class="card">
+                    <div class="card-header">
+                        <h3>{{ d.nome }}</h3>
+                        <span class="location">{{ d.pais }}</span>
+                        <p class="description">{{ d.descricao }}</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="price-row">
+                            <div class="price-info">
+                                <span class="price-label">Hospedagem</span>
+                                <span class="price-value">{{ d.hospedagem_valor }} <span class="price-note">/ 16 noites</span></span>
+                            </div>
+                            <a href="{{ d.booking_url }}" target="_blank" rel="noopener" class="btn btn-booking">Ver no Booking</a>
+                        </div>
+                        <div class="price-row">
+                            <div class="price-info">
+                                <span class="price-label">Voo ida e volta</span>
+                                <span class="price-value">{{ d.voo_valor }}</span>
+                            </div>
+                            <a href="{{ d.skyscanner_url }}" target="_blank" rel="noopener" class="btn btn-skyscanner">Ver no Skyscanner</a>
+                        </div>
+                    </div>
+                    <button class="passeios-toggle" onclick="togglePasseios(this)">
+                        <span>Passeios sugeridos ({{ d.passeios|length }})</span>
+                        <span class="arrow">▼</span>
+                    </button>
+                    <div class="passeios-list">
+                        <ul>
+                            {% for passeio in d.passeios %}
+                            <li>{{ passeio }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Valores estimados para referência. Consulte Booking e Skyscanner para preços atualizados.</p>
+    </footer>
+
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            document.getElementById('tab-' + tab).classList.add('active');
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            if (tab === 'nacional') {
+                buttons[0].classList.add('active');
+            } else {
+                buttons[1].classList.add('active');
+            }
+        }
+
+        function togglePasseios(btn) {
+            btn.classList.toggle('open');
+            const list = btn.nextElementSibling;
+            list.classList.toggle('open');
+        }
+    </script>
+
+</body>
+</html>
